@@ -9,4 +9,12 @@ words = brutus_speech.split(" ")
 #clean up the words by removing punctuation
 for word in words:
     word = word.strip(",.?!;:\n")
-    print(word)
+    # print(len(word))
+
+checksum = 0
+for num in range(0, 20):
+    number_words = len([x for x in words if len(x) == num])
+    if number_words > 0:
+        checksum += number_words
+        print(f"{num} - letter words: {number_words}")
+print(f"\nChecksum total: {checksum}")        
